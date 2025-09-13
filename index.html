@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Candy Café • Joy in Every Bite</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="header">
+  <nav class="nav">
+    <a class="logo" href="index.html">CandyCafé</a>
+
+    <button id="navToggle" class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav__links" id="navLinks">
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="box.html">Build Your Box</a></li>
+      <li><a href="payments.html">Payments</a></li>
+    <li><a href="order-status.html">Order Status</a></li>
+      <li><a href="login.php">Login</a></li>
+      <li><a href="register.php">Register</a></li>
+      <li><a href="contact.php">Contact Us</a></li>
+    </ul>
+    <div class="nav__utils">
+    <button id="cartBtn">🛒 <span id="cartQty" class="badge">0</span></button>
+  </div>
+  </nav>
+
+  
+</header>
+
+
+<main>
+  <section id="hero" class="hero">
+    <div class="hero__copy">
+      <h1>Joy in Every Bite 🍬</h1>
+      <p>Fresh sweets & specialty coffee. Free delivery over AED 80.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#menu">Order Now</a>
+        <a class="btn btn--ghost" href="#box">Build Your Box</a>
+      </div>
+      <p class="hero__meta">Open 8:00–23:00 • Jumeirah & Al Qusais</p>
+      <div class="trust">
+        <img src="visa.svg" alt="Visa">
+        <img src="mastercard.svg" alt="Mastercard">
+        <img src="amex.svg" alt="Amex">
+        <img src="applepay.svg" alt="Apple Pay">
+        <img src="googlepay.svg" alt="Google Pay">
+        <img src="tabby.svg" alt="Tabby">
+        <img src="tamara.svg" alt="Tamara">
+        <img src="code.svg" alt="Cash on Delivery">
+      </div>
+    </div>
+    <div class="hero__art">
+      <img class="candy teddy" src="teddy.svg" alt="Teddy Bear">
+      <img class="candy lollipop" src="lollipop.svg" alt="Lollipop">
+    </div>
+  </section>
+
+  <section id="menu" class="section">
+    <h2>Signature Collections</h2>
+    <div id="productGrid" class="grid"></div>
+      <main class="section">
+    <div class="grid">
+      <!-- Product Card 1 -->
+      <div class="card">
+        <img src="https://i.pinimg.com/1200x/c0/9a/62/c09a62439a9c41c292faaf7c9125b8d1.jpg" alt="Gummy Bears Pink">
+        <h3>Gummy Bears Pink</h3>
+        <p class="muted">Fruity and chewy gummy bears.</p>
+        <div class="price">AED 12.50</div>
+        <button class="btn btn--primary">Add to Cart</button>
+      </div>
+
+      <!-- Product Card 2 -->
+      <div class="card">
+        <img src="https://i.pinimg.com/736x/96/3f/7f/963f7fc9b2df8353f28837e7c2ee6605.jpg" alt="Gummy Bears purpule">
+        <h3>Gummy Bears purpule</h3>
+        <p class="muted">Rich dark chocolate truffles.</p>
+        <div class="price">AED 18.00</div>
+        <button class="btn btn--primary">Add to Cart</button>
+      </div>
+
+      <!-- Product Card 3 -->
+      <div class="card">
+        <img src="https://i.pinimg.com/736x/86/24/f5/8624f52acccfe5ff8aa6550f4040c41f.jpg" alt="Gummy Bears Red">
+        <h3>Gummy Bears Red</h3>
+        <p class="muted">Classic cola gummy bottles.</p>
+        <div class="price">AED 10.00</div>
+        <button class="btn btn--primary">Add to Cart</button>
+      </div>
+
+      <!-- Product Card 4 -->
+      <div class="card">
+        <img src="https://i.pinimg.com/736x/8e/d9/a3/8ed9a363d4407378fed612caf176a22e.jpg" alt="Lollipops">
+        <h3>Lollipops</h3>
+        <p class="muted">Colorful swirl lollipops.</p>
+        <div class="price">AED 8.00</div>
+        <button class="btn btn--primary">Add to Cart</button>
+      </div>
+      </div>
+      </main>
+  </section>
+
+  <section id="box" class="section section--highlight">
+    <h2>Build Your Box</h2>
+    <ol class="steps"><li>Choose size</li><li>Pick flavors</li><li>Add a note</li></ol>
+    <button class="btn btn--primary" id="startBoxBtn">Start Building</button>
+  </section>
+
+  <section id="payments" class="section">
+    <h2>Payment Methods</h2>
+    <ul class="pay-icons">
+      <li><img src="visa.svg" alt="Visa"></li>
+      <li><img src="mastercard.svg" alt="Mastercard"></li>
+      <li><img src="amex.svg" alt="Amex"></li>
+      <li><img src="applepay.svg" alt="Apple Pay"></li>
+      <li><img src="googlepay.svg" alt="Google Pay"></li>
+      <li><img src="tabby.svg" alt="Tabby"></li>
+      <li><img src="tamara.svg" alt="Tamara"></li>
+      <li><img src="code.svg" alt="Cash on Delivery"></li>
+    </ul>
+  </section>
+</main>
+
+<aside id="cartDrawer" class="drawer">
+  <div class="drawer__header">
+    <h3>Your Cart</h3>
+    <button id="closeCart">✕</button>
+  </div>
+  <div id="cartItems" class="drawer__body"></div>
+  <form id="checkoutForm" class="drawer__footer">
+    <h4>Checkout</h4>
+    <input name="full_name" placeholder="Full name" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="phone" placeholder="Phone">
+    <select name="delivery_method">
+      <option value="delivery">Delivery</option>
+      <option value="pickup">Pickup</option>
+    </select>
+    <input name="address_line" placeholder="Address">
+    <input name="city" placeholder="City">
+    <label>Payment method</label>
+    <div class="pay-methods">
+      <label><input type="radio" name="payment_method" value="card" checked> Card</label>
+      <label><input type="radio" name="payment_method" value="apple_pay"> Apple Pay</label>
+      <label><input type="radio" name="payment_method" value="google_pay"> Google Pay</label>
+      <label><input type="radio" name="payment_method" value="bnpl"> Tabby/Tamara</label>
+      <label><input type="radio" name="payment_method" value="cod"> COD</label>
+    </div>
+    <textarea name="notes" placeholder="Notes"></textarea>
+    <div class="totals">
+      <div><span>Subtotal</span><strong id="tSubtotal">AED 0.00</strong></div>
+      <div><span>Delivery</span><strong id="tDelivery">AED 0.00</strong></div>
+      <div class="total"><span>Total</span><strong id="tTotal">AED 0.00</strong></div>
+    </div>
+    <button type="submit" class="btn btn--primary">Place Order</button>
+  </form>
+</aside>
+
+<footer class="footer">
+  <p>© 2025 CandyCafé. All Rights Reserved.</p>
+  <a href="contact.php">Contact</a> | 
+  <a href="terms.html">Terms</a> | 
+  <a href="refunds.html">Refunds</a>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

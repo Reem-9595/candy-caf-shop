@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Order Status • CandyCafé</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="header">
+    <nav class="nav">
+      <a class="logo" href="index.html">CandyCafé</a>
+      <button id="navToggle" class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="box.html">Build Your Box</a></li>
+        <li><a href="payments.html">Payments</a></li>
+        <li><a href="order-status.html" class="active">Order Status</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Order Status Section -->
+ <main class="section">
+  <h1>Check Your Order Status</h1>
+  <p class="muted">Enter your order number or the email you used when placing the order.</p>
+
+  <form class="form" id="statusForm">
+    <input type="text" name="order_id" placeholder="Order Number" required>
+    <input type="email" name="email" placeholder="Email Address" required>
+    <button type="submit" class="btn btn--primary">Check Status</button>
+  </form>
+
+  <!-- result -->
+  <div id="statusResult" style="margin-top:24px;"></div>
+</main>
+  <script src="app.js"></script>
+  <!-- Demo JS for form handling -->
+
+  <script>
+    // simple demo JS (no backend yet)
+    document.getElementById('statusForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const orderId = e.target.order_id.value.trim();
+      const email = e.target.email.value.trim();
+      // demo response
+      document.getElementById('statusResult').innerHTML =
+        `<p class="muted">Order <strong>#${orderId}</strong> for <strong>${email}</strong> is currently <span style="color:green">Processing</span>.</p>`;
+    });
+  </script>
+
+</body>
+</html>

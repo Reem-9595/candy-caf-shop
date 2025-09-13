@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Build Your Box • CandyCafé</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="header">
+    <nav class="nav">
+      <a class="logo" href="index.html">CandyCafé</a>
+      <button id="navToggle" class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="box.html" class="active">Build Your Box</a></li>
+        <li><a href="payments.html">Payments</a></li>
+        <li><a href="order-status.php">Order Status</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Build Your Box Section -->
+  <main class="section">
+    <h1>Build Your Candy Box 🍭</h1>
+    <p class="muted">Choose your box size, select your favorite sweets, and enjoy!</p>
+
+    <div class="grid">
+      <!-- Small Box -->
+      <div class="card">
+        <img src="https://i.pinimg.com/1200x/3f/51/05/3f510572bcd1983cb111fda39a545c0e.jpg" alt="Small Candy Box">
+        <h3>Small Box</h3>
+        <p class="muted">Perfect for a sweet treat (up to 5 items).</p>
+        <div class="price">AED 25.00</div>
+        <button class="btn btn--primary">Select Small</button>
+      </div>
+
+      <!-- Medium Box -->
+      <div class="card">
+        <img src="https://i.pinimg.com/1200x/8d/3b/9b/8d3b9b5fcd8cd4073989c37f3030fa64.jpg" alt="Medium Candy Box">
+        <h3>Medium Box</h3>
+        <p class="muted">Share with friends (up to 10 items).</p>
+        <div class="price">AED 45.00</div>
+        <button class="btn btn--primary">Select Medium</button>
+      </div>
+
+      <!-- Large Box -->
+      <div class="card">
+        <img src="https://i.pinimg.com/736x/0c/20/c0/0c20c05dc73b4bbff292341afddd96bc.jpg?w=400" alt="Large Candy Box">
+        <h3>Large Box</h3>
+        <p class="muted">Party size (up to 20 items).</p>
+        <div class="price">AED 80.00</div>
+        <button class="btn btn--primary">Select Large</button>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <button class="btn btn--ghost" onclick="window.location.href='menu.html'">Pick Sweets →</button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payments • CandyCafé</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* quick patch in case styles.css is missing these */
+    .pay-icons{display:flex;flex-wrap:wrap;gap:18px;align-items:center;list-style:none;padding-left:0;margin:18px 0}
+    .pay-icons li{display:flex;flex-direction:column;align-items:center;gap:6px}
+    .pay-icons img{height:36px}
+    .pay-icons li::marker{content:""}             /* kills bullets in some browsers */
+    ul,ol{list-style:none;padding-left:0}         /* global safety */
+    .hamburger{display:none}                      /* hide hamburger on desktop */
+    @media(max-width:900px){.hamburger{display:flex}}
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="header">
+    <nav class="nav">
+      <a class="logo" href="index.html">CandyCafé</a>
+      <button id="navToggle" class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="box.html">Build Your Box</a></li>
+        <li><a href="payments.html" class="active">Payments</a></li>
+        <li><a href="order-status.php">Order Status</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="section">
+    <h1>Payment Methods 💳</h1>
+    <p class="muted">We provide secure checkout options to make your shopping experience smooth and safe.</p>
+
+    <ul class="pay-icons">
+      <li>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png"
+             alt="Visa" referrerpolicy="no-referrer"
+             onerror="this.style.display='none'">
+        <span class="small muted">Visa</span>
+      </li>
+
+      <li>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png"
+             alt="Mastercard" referrerpolicy="no-referrer"
+             onerror="this.style.display='none'">
+        <span class="small muted">Mastercard</span>
+      </li>
+
+      <li>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_logo.svg"
+             alt="American Express" referrerpolicy="no-referrer"
+             onerror="this.style.display='none'">
+        <span class="small muted">American Express</span>
+      </li>
+
+      <li>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg"
+             alt="Apple Pay" referrerpolicy="no-referrer"
+             onerror="this.style.display='none'">
+        <span class="small muted">Apple Pay</span>
+      </li>
+
+      <li>
+        <!-- working Google Pay wordmark -->
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Google_Pay_logo.svg"
+             alt="Google Pay" referrerpolicy="no-referrer"
+             onerror="this.style.display='none'">
+        <span class="small muted">Google Pay</span>
+      </li>
+
+      <li>
+        <!-- inline SVG for COD so it never breaks -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="36" viewBox="0 0 80 36" aria-label="Cash on Delivery">
+          <rect x="1" y="1" width="78" height="34" rx="6" fill="#f3f4f6" stroke="#d1d5db"/>
+          <g font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#374151" text-anchor="middle">
+            <text x="40" y="16">Cash</text>
+            <text x="40" y="28">on Delivery</text>
+          </g>
+        </svg>
+        <span class="small muted">Cash on Delivery</span>
+      </li>
+    </ul>
+
+    <p class="muted">All online transactions are protected with <strong>3-D Secure</strong> and <strong>PCI DSS compliance</strong>.</p>
+    <a href="order-status.php" class="btn btn--primary" style="margin-top:12px;">Check Order Status</a>
+  </main>
+<section class="section">
+  <h2>Visa Card Details</h2>
+  <p class="muted">Enter your Visa card information securely.</p>
+
+  <form class="form" style="max-width:400px;">
+    <label>Card Number</label>
+    <input type="text" placeholder="xxxx xxxx xxxx xxxx" maxlength="19" required>
+
+    <label>Cardholder Name</label>
+    <input type="text" placeholder="Full Name" required>
+
+    <div style="display:flex;gap:12px;">
+      <div style="flex:1;">
+        <label>Expiry Date</label>
+        <input type="text" placeholder="MM/YY" maxlength="5" required>
+      </div>
+      <div style="flex:1;">
+        <label>CVV</label>
+        <input type="password" placeholder="123" maxlength="4" required>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn--primary" style="margin-top:12px;">
+      Pay with Visa
+    </button>
+  </form>
+</section>
+
+  <script>
+    // mobile menu toggle (optional)
+    const navToggle=document.getElementById('navToggle');
+    const navLinks=document.getElementById('navLinks');
+    navToggle?.addEventListener('click',()=>{
+      navLinks.classList.toggle('show');
+      navToggle.setAttribute('aria-expanded', navLinks.classList.contains('show'));
+    });
+  </script>
+</body>
+</html>
